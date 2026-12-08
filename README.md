@@ -24,7 +24,7 @@ Text lives in data files, so you can change it without touching layout.
 | File | What's in it |
 |---|---|
 | `src/data/site.ts` | Name, tagline, phone, email, Instagram, mailing address, donate URL, logo, and the legal status line |
-| `src/data/programs.ts` | The programs: names, Our programs page paragraphs, photos, and which list and time group each one is in (see below). Also the three home page cards and the "assumption" words on them |
+| `src/data/programs.ts` | The programs: names, Our programs page paragraphs, photos, and which list and time group each one is in (see below). Also the four home page cards and the "assumption" words on them |
 | `src/data/menu.ts` | The site menu's sections and pages (see below) |
 | `src/data/statistics.ts` | The figures and sources on The bigger picture page (see below) |
 | `src/data/team.ts` | Leadership team (name, short description, photo) and board of directors (name, photo) |
@@ -50,7 +50,7 @@ Each program in `src/data/programs.ts` has two fields that decide where it appea
 - **Photos:** past and now programs show a photo beside a color panel, so give them an `image` and a `panelColor`. Coming soon programs show no photo.
 - **The "running now" marker** (a small yellow square on the switch) appears automatically on any list with a `'now'` program.
 - **Links:** each program's `id` is its link, for example `/programs#badminton-camp`. A link to a program in the other list switches to that list. `/programs?view=partners` opens the partners list. The old address, `/activities`, forwards to `/programs` (anchors included).
-- **Home page cards:** `homeCards` near the bottom of the file lists the three programs shown on the home page, in order. Each one needs a `cardColor` and a `cardSummary`.
+- **Home page cards:** `homeCards` near the bottom of the file lists the four programs shown on the home page, in order. Each one needs a `cardColor` and a `cardSummary`.
 
 ## Editing the menu
 
