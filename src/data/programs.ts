@@ -26,7 +26,7 @@ export interface Program {
   panelColor?: 'yellow' | 'orange' | 'pink'; // past and now programs
   // Home page clearing card (only for programs in `homeCards` below):
   cardColor?: 'yellow' | 'orange';
-  cardSummary?: string; // one sentence
+  cardSummary?: string; // one sentence: home page cards, and the short line on Coming soon cards (the full text goes under "More about this program")
 }
 
 // TODO: confirm with owner: each program's `kind` and `status`.
@@ -53,11 +53,40 @@ export const programs: Program[] = [
     ],
   },
   {
+    id: 'sewing-program',
+    name: 'Sewing Program',
+    kind: 'own',
+    status: 'planned',
+    form: 'interest',
+    cardColor: 'yellow',
+    cardSummary: 'Teens and young adults with autism will learn to sew, from first stitches to finished projects.',
+    paragraphs: [
+      "R Journey's Sewing Program will give teens and young adults with autism a calm, structured space to learn a practical skill. Participants will start with the basics: threading a needle, simple hand stitches and safe use of a sewing machine. From there they'll move on to finished projects they can be proud of, such as tote bags, pillow covers and simple repairs.",
+      'Sewing builds fine motor skills, focus and patience. It also teaches how to follow a sequence of steps, which helps at home, at school and at work. In small groups, participants will also practice working side by side with others.',
+      'Over time, the program can lead to making and selling items, which opens a path toward vocational readiness and real income.',
+    ],
+  },
+  {
+    id: 'microgreens-program',
+    name: 'Microgreens Program',
+    kind: 'own',
+    status: 'planned',
+    form: 'interest',
+    cardColor: 'orange',
+    cardSummary: 'Participants will grow fresh greens from seed to harvest, one predictable step at a time.',
+    paragraphs: [
+      "R Journey's Microgreens Program will teach participants how to grow fresh, nutritious greens from seed to harvest, usually in just one to three weeks. Each step is hands-on and predictable: preparing trays, planting seeds, watering on a schedule, checking growth and harvesting. That makes it a good fit for learners who do well with routine and clear results.",
+      'Along the way, participants will build responsibility, time management, early math and measuring skills, and food safety habits.',
+      'As the program grows, participants will learn to package, label and sell microgreens to families, local restaurants and farmers markets. These are real-world job and small-business skills that support independence into adulthood.',
+    ],
+  },
+  {
     id: 'buddy-program',
     name: 'Buddy Program',
     kind: 'own',
     status: 'planned',
     form: 'interest',
+    cardSummary: 'Teens with ASD will team up with a buddy to try out a real workplace.',
     paragraphs: [
       'Teens with ASD will be paired with a neurotypical teen to shadow or help out at a real workplace, chosen around what each neurodivergent teen is interested in. A teen who loves flowers, for example, could spend time in a flower shop.',
       'Both buddies get something from it: early job skills, more responsibility, and a new friend. We plan to make the Buddy Program free to join.',
@@ -69,7 +98,7 @@ export const programs: Program[] = [
     kind: 'partner',
     status: 'planned', // until there are session dates; `image` and `panelColor` are kept for when it runs
     form: 'interest',
-    cardColor: 'yellow',
+    cardColor: 'orange',
     cardSummary: 'Children with ASD will learn the basics of coding, one step at a time.',
     panelColor: 'yellow',
     image: {
@@ -110,17 +139,18 @@ export const programs: Program[] = [
     kind: 'partner',
     status: 'planned',
     form: 'interest',
+    cardSummary: 'Children and teens with ASD will get the chance to try the violin.',
     paragraphs: [
-      'A violin program for children and teens with ASD is on the way, hosted at Peak Sports in Morrisville.',
+      'A violin program for children and teens with ASD is on the way.',
       "We're still working out the details. If your neurodivergent child would like to try the violin, tell us and we'll let you know when it starts.",
     ],
   },
 ];
 
-// The three cards on the home page, in display order (colors alternate
-// yellow, orange, yellow). Each needs `cardColor` and `cardSummary`.
-// Running programs come first; a planned one shows a "Coming soon" tag.
-export const homeCards: Program[] = ['badminton-camp', 'nurture-with-love', 'stem-builders-camp'].map((id) => {
+// The four cards on the home page, in display order (colors alternate
+// yellow, orange, yellow, orange). Each needs `cardColor` and `cardSummary`.
+// A planned one shows a "Coming soon" tag.
+export const homeCards: Program[] = ['badminton-camp', 'microgreens-program', 'sewing-program', 'stem-builders-camp'].map((id) => {
   const program = programs.find((p) => p.id === id);
   if (!program) throw new Error(`homeCards: no program with id "${id}"`);
   return program;

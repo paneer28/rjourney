@@ -129,9 +129,21 @@ const lists = kinds.map(({ kind, label, view }) => {
                     <h3 id={`${program.id}-heading`} class="soon__heading">
                       {program.name}
                     </h3>
-                    {program.paragraphs.map((text) => (
-                      <p>{text}</p>
-                    ))}
+                    {program.cardSummary ? (
+                      <>
+                        <p class="soon__summary">{program.cardSummary}</p>
+                        <details class="soon__more">
+                          <summary>More about this program</summary>
+                          <div class="flow">
+                            {program.paragraphs.map((text) => (
+                              <p>{text}</p>
+                            ))}
+                          </div>
+                        </details>
+                      </>
+                    ) : (
+                      program.paragraphs.map((text) => <p>{text}</p>)
+                    )}
                     <FormButton form={program.form ?? 'signup'} program={program.form === 'interest' ? program.name : undefined}>
                       {buttonLabel[status]}
                     </FormButton>
@@ -723,6 +735,61 @@ const lists = kinds.map(({ kind, label, view }) => {
 
   .soon__heading {
     font-size: var(--fs-panel);
+  }
+
+  /* Coming soon cards: one line, with the full description tucked underneath. */
+  .soon__summary {
+    font-size: 1.15em;
+    font-weight: 700;
+  }
+
+  .soon__more {
+    width: 100%;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .soon__more summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .soon__more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A plus that turns into a minus when open. */
+  .soon__more summary::after {
+    content: '+';
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--black);
+    color: var(--on-black);
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .soon__more[open] summary::after {
+    content: '\2212';
+  }
+
+  .soon__more summary:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .soon__more > div {
+    padding-bottom: var(--space-4);
   }
 
   .soon :global(.call-or-text) {
