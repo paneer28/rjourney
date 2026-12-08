@@ -26,7 +26,7 @@ export interface Program {
   panelColor?: 'yellow' | 'orange' | 'pink'; // past and now programs
   // Home page clearing card (only for programs in `homeCards` below):
   cardColor?: 'yellow' | 'orange';
-  cardSummary?: string; // one sentence
+  cardSummary?: string; // one sentence: home page cards, and the short line on Coming soon cards (the full text goes under "More about this program")
 }
 
 // TODO: confirm with owner: each program's `kind` and `status`.
@@ -86,6 +86,7 @@ export const programs: Program[] = [
     kind: 'own',
     status: 'planned',
     form: 'interest',
+    cardSummary: 'Teens with ASD will team up with a buddy to try out a real workplace.',
     paragraphs: [
       'Teens with ASD will be paired with a neurotypical teen to shadow or help out at a real workplace, chosen around what each neurodivergent teen is interested in. A teen who loves flowers, for example, could spend time in a flower shop.',
       'Both buddies get something from it: early job skills, more responsibility, and a new friend. We plan to make the Buddy Program free to join.',
@@ -138,6 +139,7 @@ export const programs: Program[] = [
     kind: 'partner',
     status: 'planned',
     form: 'interest',
+    cardSummary: 'Children and teens with ASD will get the chance to try the violin.',
     paragraphs: [
       'A violin program for children and teens with ASD is on the way.',
       "We're still working out the details. If your neurodivergent child would like to try the violin, tell us and we'll let you know when it starts.",
