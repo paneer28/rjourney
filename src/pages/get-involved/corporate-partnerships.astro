@@ -9,6 +9,50 @@ import FormButton from '../../components/FormButton.astro';
 import NextCards from '../../components/NextCards.astro';
 import { photos } from '../../data/images';
 import { site } from '../../data/site';
+import Button from '../../components/Button.astro';
+
+// Sponsorship levels. Each level includes everything in the levels below it.
+// `perks` lists only what that level adds.
+const levels = [
+  {
+    amount: '$250',
+    name: 'Community Supporter',
+    color: 'white',
+    perks: [
+      'Your business name on the sponsor list on our website',
+      'A thank-you post on our Instagram',
+      'A receipt for your tax records',
+    ],
+  },
+  {
+    amount: '$500',
+    name: 'Silver Sponsor',
+    color: 'pink',
+    perks: ['Your logo on our sponsor list, linked to your website', 'Photos from a session your gift supported'],
+  },
+  {
+    amount: '$1,000',
+    name: 'Gold Sponsor',
+    color: 'yellow',
+    perks: ['Sponsor a season of one program, with your name on its page', "Your logo on that program's flyers"],
+  },
+  {
+    amount: '$2,500',
+    name: 'Platinum Sponsor',
+    color: 'orange',
+    perks: ['Your logo on our home page', 'Your logo on banners at our events', 'Your team invited to help at a session'],
+  },
+] as const;
+
+const founding = {
+  amount: '$5,000+',
+  name: 'Founding Corporate Partner',
+  perks: [
+    'Named a Founding Corporate Partner on our website, for good',
+    'Top spot on our home page and every program page',
+    'A yearly sit-down with our team to see what your support did and plan the next year',
+  ],
+};
 
 const ways = [
   {
@@ -60,8 +104,64 @@ const promises = [
   <PageHero heading="Corporate partnerships" kicker="Get involved" color="white" images={[photos.badmintonWarmup, photos.saleTable]}>
     <p>A local business can do a lot for children with Autism Spectrum Disorder (ASD).</p>
     <p>Here are four ways to help, and what you can expect from us in return.</p>
-    <FormButton slot="actions" form="partner">Get in touch</FormButton>
+    <div slot="actions" class="hero-actions">
+      <FormButton form="partner">Get in touch</FormButton>
+      <Button href="#levels" variant="yellow">See sponsorship levels</Button>
+    </div>
   </PageHero>
+
+  <!-- Sponsorship levels -->
+  <Band color="black" id="levels" labelledby="levels-heading" class="levels-band">
+    <p class="levels-kicker">Sponsorship levels</p>
+    <h2 id="levels-heading" class="heading-center">Sponsor R Journey</h2>
+    <p class="levels-intro">
+      Choose the level that suits your business. Each level includes everything in the levels before it.
+    </p>
+
+    <ol class="levels" role="list">
+      {
+        levels.map((level, i) => (
+          <li class={`level level--${level.color}`} style={`--step: ${i}`}>
+            <p class="level__step">Level {i + 1}</p>
+            <h3 class="level__name">
+              <span class="level__amount">{level.amount}</span>
+              <span class="level__title">{level.name}</span>
+            </h3>
+            {i > 0 && <p class="level__includes">Everything in {levels[i - 1].name}, plus:</p>}
+            <ul class="level__perks" role="list">
+              {level.perks.map((perk) => (
+                <li>{perk}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+
+    <section class="founding" aria-labelledby="founding-heading">
+      <div class="founding__head">
+        <p class="level__step">Level 5 · Our top level</p>
+        <h3 id="founding-heading" class="level__name">
+          <span class="level__amount">{founding.amount}</span>
+          <span class="level__title">{founding.name}</span>
+        </h3>
+      </div>
+      <div class="founding__body">
+        <p class="level__includes">Everything in {levels[levels.length - 1].name}, plus:</p>
+        <ul class="level__perks" role="list">
+          {founding.perks.map((perk) => <li>{perk}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <div class="levels-actions">
+      <FormButton form="partner" variant="yellow">Become a sponsor</FormButton>
+      <p class="levels-note">
+        Tell us which level you have in mind and we'll take it from there. Sponsorships are tax-deductible to the extent
+        allowed by law.
+      </p>
+    </div>
+  </Band>
 
   <!-- Ways to help -->
   <Band labelledby="ways-heading">
@@ -167,6 +267,201 @@ const promises = [
 </BaseLayout>
 
 <style>
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+
+  /* ---------- Sponsorship levels ---------- */
+  .levels-band {
+    --focus-color: var(--white);
+  }
+
+  .levels-kicker {
+    width: fit-content;
+    margin-inline: auto;
+    margin-bottom: var(--space-4);
+    padding: var(--space-1) var(--space-3);
+    background: var(--yellow);
+    color: var(--black);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .levels-intro {
+    max-width: 40ch;
+    margin: var(--space-4) auto 0;
+    text-align: center;
+    font-size: 1.15em;
+  }
+
+  .levels {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+    padding: 0;
+    list-style: none;
+  }
+
+  .level,
+  .founding {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-5);
+    color: var(--ink);
+    --focus-color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: calc(-1 * var(--shadow-offset)) var(--shadow-offset) 0 var(--white);
+  }
+
+  .level--white { background: var(--white); }
+  .level--pink { background: var(--pink); }
+  .level--yellow { background: var(--yellow); }
+  .level--orange { background: var(--orange); }
+
+  .level__step {
+    width: fit-content;
+    padding: var(--space-1) var(--space-2);
+    background: var(--black);
+    color: var(--on-black);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .level__name {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .level__amount {
+    font-size: clamp(3rem, 5vw, 4rem);
+    line-height: 1;
+  }
+
+  .level__title {
+    font-size: 1.5rem;
+  }
+
+  .level--pink .level__amount {
+    color: var(--on-pink-heading);
+  }
+
+  .level__includes {
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--ink);
+    font-size: var(--fs-small);
+    font-weight: 700;
+  }
+
+  .level__perks {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .level__perks li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  /* A small square check before each perk. */
+  .level__perks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: var(--black)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E")
+      center / 80% no-repeat;
+  }
+
+  /* The top level: a wide yellow card with a pink shadow. */
+  .founding {
+    margin-top: var(--space-7);
+    background: var(--yellow);
+    box-shadow: calc(-1.5 * var(--shadow-offset)) calc(1.5 * var(--shadow-offset)) 0 var(--pink);
+  }
+
+  .founding .level__amount {
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .founding .level__title {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .founding .level__perks {
+    font-size: 1.1rem;
+  }
+
+  .levels-actions {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-5);
+    margin-top: var(--space-8);
+    text-align: center;
+  }
+
+  .levels-note {
+    max-width: 48ch;
+    font-size: var(--fs-small);
+  }
+
+  /* Two across on tablets. */
+  @media (min-width: 40rem) {
+    :global(html:not([data-mode='calm'])) .levels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Wide screens: four across, rising like steps, each level a little higher. */
+  @media (min-width: 64rem) {
+    :global(html:not([data-mode='calm'])) .levels {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-5);
+      padding-top: var(--stagger);
+    }
+
+    :global(html:not([data-mode='calm'])) .level {
+      translate: 0 calc((3 - var(--step)) * var(--stagger) / 3);
+    }
+
+    :global(html:not([data-mode='calm'])) .founding {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: center;
+      gap: var(--space-7);
+      margin-top: calc(var(--space-7) + var(--stagger));
+      padding: var(--space-7);
+    }
+
+    :global(html:not([data-mode='calm'])) .founding__body {
+      display: grid;
+      gap: var(--space-4);
+    }
+  }
+
+  :global(html[data-mode='calm']) .level,
+  :global(html[data-mode='calm']) .founding {
+    box-shadow: none;
+  }
+
+  :global(html[data-mode='calm']) .levels {
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
   /* ---------- Ways to help ---------- */
   .ways {
     display: grid;
