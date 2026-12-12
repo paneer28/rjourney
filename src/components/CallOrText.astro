@@ -20,7 +20,7 @@ const { variant = 'black', label, class: className } = Astro.props;
   <Button href={site.phone.tel} variant={variant}>
     {label ?? <Fragment>Call or text <span class="call-or-text__number">{site.phone.display}</span></Fragment>}
   </Button>
-  <a class="call-or-text__sms" href={site.phone.sms}>Send a text</a>
+  <a class="call-or-text__sms marker" href={site.phone.sms}>Send a text</a>
 </div>
 
 <style>

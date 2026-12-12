@@ -40,7 +40,7 @@ const highlighted = 17;
           <li class={`figure figure--${colors[i % colors.length]}`}>
             <p class="figure__number">{stat.figure}</p>
             <p class="figure__text">{stat.text}</p>
-            <a class="figure__source" href={stat.url}>Source {i + 1}</a>
+            <a class="figure__source marker" href={stat.url}>Source {i + 1}</a>
           </li>
         ))
       }
@@ -124,7 +124,7 @@ const highlighted = 17;
         <p class="callout__text">
           Worldwide, autism is among the ten conditions with the biggest effect on the health of people under 20.
         </p>
-        <a class="callout__source" href={statistics[1].url}>Global Burden of Disease Study 2021</a>
+        <a class="callout__source marker" href={statistics[1].url}>Global Burden of Disease Study 2021</a>
       </aside>
     </div>
   </Band>

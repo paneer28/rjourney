@@ -225,6 +225,12 @@ const external = Boolean(site.donateUrl);
     border: 0;
     color: var(--ink);
     cursor: pointer;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .nudge__close:hover,
+  .nudge__close:focus-visible {
+    transform: rotate(var(--close-turn));
   }
 
   /* Phones: a strip along the bottom edge, a little inset. */
