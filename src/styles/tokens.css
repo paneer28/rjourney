@@ -104,7 +104,25 @@
   --dur-slow: 300ms;
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --hover-scale: 1; /* card scale-up on hover; Vivid raises it */
-  --arrow-shift: 0px; /* how far a button's arrow slides on hover */
+  --arrow-shift: 4px; /* how far a button's arrow slides on hover */
+
+  /* Hover feel (Standard and Vivid; Calm zeroes all of it) */
+  --spring: cubic-bezier(0.18, 0.89, 0.32, 1.28); /* quick, with a small overshoot, for things that pop */
+  --dur-pop: 220ms;
+  --button-press: 3px; /* a button sinks this far toward its shadow on hover; pressed, it meets it */
+  --pop-scale: 1.06; /* the clearing card under the pointer grows and comes forward */
+  --photo-zoom: 1.05; /* a card's photo eases in slightly on hover */
+  --close-turn: 90deg; /* close buttons turn a quarter on hover */
+
+  /* The marker: a hand-drawn highlighter stroke that sweeps under a text link on hover,
+     left to right, and wipes away to the right when the pointer leaves. Its color is baked
+     into the SVG, so each mode has its own pair: yellow, and white for yellow surfaces. */
+  --marker-yellow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%2040'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23f9dd4a'%20fill-opacity='.92'%20d='M7%207C200%203%20450%206%20650%205S930%203%20993%206C997%2014%20994%2024%20998%2033C750%2036%20500%2034%20300%2035S60%2037%203%2034C6%2026%201%2016%207%207Z'/%3E%3Cpath%20fill='%23f9dd4a'%20fill-opacity='.45'%20d='M12%2025C300%2023%20700%2026%20990%2024L989%2031C700%2033%20300%2030%2011%2032Z'/%3E%3C/svg%3E");
+  --marker-white: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%2040'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23ffffff'%20fill-opacity='.92'%20d='M7%207C200%203%20450%206%20650%205S930%203%20993%206C997%2014%20994%2024%20998%2033C750%2036%20500%2034%20300%2035S60%2037%203%2034C6%2026%201%2016%207%207Z'/%3E%3Cpath%20fill='%23ffffff'%20fill-opacity='.45'%20d='M12%2025C300%2023%20700%2026%20990%2024L989%2031C700%2033%20300%2030%2011%2032Z'/%3E%3C/svg%3E");
+  --marker-in: 420ms; /* drawing on */
+  --marker-out: 260ms; /* wiping away */
+  --marker-ease-in: cubic-bezier(0.25, 0.8, 0.25, 1); /* a quick stroke that settles */
+  --marker-ease-out: cubic-bezier(0.5, 0, 0.75, 0);
 
   /* The site menu */
   --menu-fade: 200ms; /* opening and closing */
@@ -201,6 +219,16 @@
   --hover-scale: 1;
   --arrow-shift: 0px;
 
+  --dur-pop: 0ms;
+  --button-press: 0px;
+  --pop-scale: 1;
+  --photo-zoom: 1;
+  --close-turn: 0deg;
+  --marker-yellow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%2040'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23e8dda8'%20fill-opacity='.92'%20d='M7%207C200%203%20450%206%20650%205S930%203%20993%206C997%2014%20994%2024%20998%2033C750%2036%20500%2034%20300%2035S60%2037%203%2034C6%2026%201%2016%207%207Z'/%3E%3Cpath%20fill='%23e8dda8'%20fill-opacity='.45'%20d='M12%2025C300%2023%20700%2026%20990%2024L989%2031C700%2033%20300%2030%2011%2032Z'/%3E%3C/svg%3E"); /* straw; appears at once, no sweep */
+  --marker-white: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%2040'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23fbf9f5'%20fill-opacity='.92'%20d='M7%207C200%203%20450%206%20650%205S930%203%20993%206C997%2014%20994%2024%20998%2033C750%2036%20500%2034%20300%2035S60%2037%203%2034C6%2026%201%2016%207%207Z'/%3E%3Cpath%20fill='%23fbf9f5'%20fill-opacity='.45'%20d='M12%2025C300%2023%20700%2026%20990%2024L989%2031C700%2033%20300%2030%2011%2032Z'/%3E%3C/svg%3E");
+  --marker-in: 0ms;
+  --marker-out: 0ms;
+
   --menu-fade: 0ms;
   --menu-tiles-fade: 0ms;
   --menu-tile-stagger: 0ms;
@@ -237,6 +265,11 @@
   --hover-scale: 1.05;
   --arrow-shift: 6px;
   --button-lift: 3px;
+  --button-press: 4px;
+  --pop-scale: 1.1;
+  --dur-pop: 260ms;
+  --marker-yellow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%2040'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23ffe033'%20fill-opacity='.92'%20d='M7%207C200%203%20450%206%20650%205S930%203%20993%206C997%2014%20994%2024%20998%2033C750%2036%20500%2034%20300%2035S60%2037%203%2034C6%2026%201%2016%207%207Z'/%3E%3Cpath%20fill='%23ffe033'%20fill-opacity='.45'%20d='M12%2025C300%2023%20700%2026%20990%2024L989%2031C700%2033%20300%2030%2011%2032Z'/%3E%3C/svg%3E");
+  --marker-in: 480ms;
 
   --menu-tiles-fade: 200ms;
   --menu-tile-stagger: 40ms; /* items fade in one after another */

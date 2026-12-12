@@ -149,20 +149,22 @@ const fragmentsFor = (cardIndex: number) =>
     --scale: 1;
     --mix: var(--card-rest-mix);
     position: relative;
-    overflow: hidden;
+    display: flex; /* the content fills the card, and a taller content makes a taller card */
+    flex-direction: column;
     background: var(--card-color); /* fallback where color-mix isn't supported */
     background: color-mix(in srgb, var(--card-color) var(--mix), var(--paper));
     color: var(--ink);
     transform: translateY(var(--y)) scale(var(--scale));
     transition:
       background-color var(--dur-slow) var(--ease),
-      transform var(--dur-slow) var(--ease);
+      transform var(--dur-pop) var(--spring);
   }
 
   .ccard__clutter {
     display: var(--clutter);
     position: absolute;
     inset: 0;
+    overflow: hidden; /* the faded words stay inside the card; the card itself can grow */
     opacity: 1;
     pointer-events: none;
     user-select: none;
@@ -190,7 +192,7 @@ const fragmentsFor = (cardIndex: number) =>
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-4);
-    height: 100%;
+    flex: 1;
     padding: var(--space-6);
   }
 
@@ -213,7 +215,7 @@ const fragmentsFor = (cardIndex: number) =>
   /* ---------- The active card: hover, keyboard focus, or tap ---------- */
   .ccard:is(:hover, :focus-within, [data-active]) {
     --mix: 100%;
-    --scale: var(--hover-scale);
+    --scale: var(--pop-scale);
     z-index: 2;
   }
 
@@ -243,7 +245,7 @@ const fragmentsFor = (cardIndex: number) =>
     }
 
     :global(html:not([data-mode='calm'])) .ccard {
-      aspect-ratio: 1;
+      aspect-ratio: 1; /* a minimum: a card with more text grows taller, never clips */
       margin-inline: calc(var(--overlap) / -4); /* edges overlap slightly */
     }
 

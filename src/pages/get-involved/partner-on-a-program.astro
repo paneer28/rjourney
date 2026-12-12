@@ -105,7 +105,7 @@ const ideas = ['Sport', 'Music', 'Art', 'Cooking', 'Gardening', 'Coding', 'Dance
               <p class="partner__kind">{partner.kind}</p>
               <h3 class="partner__name">{partner.name}</h3>
               <p>{partner.text}</p>
-              <a class="partner__program" href={partner.href}>{partner.program}</a>
+              <a class="partner__program marker" href={partner.href}>{partner.program}</a>
             </div>
           </li>
         ))
@@ -168,7 +168,7 @@ const ideas = ['Sport', 'Music', 'Art', 'Cooking', 'Gardening', 'Coding', 'Dance
         </p>
         <div class="ideas__actions">
           <FormButton form="partner" variant="yellow">Share your idea</FormButton>
-          <a class="ideas__email" href={`mailto:${site.email}`}>Or email {site.email}</a>
+          <a class="ideas__email marker" href={`mailto:${site.email}`}>Or email {site.email}</a>
         </div>
       </div>
       <ul class="ideas__tags" role="list" aria-label="Some ideas">

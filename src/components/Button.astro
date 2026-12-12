@@ -47,8 +47,8 @@ const { href, variant = 'black', newTab = false, class: className, ...attrs } = 
     box-shadow: calc(-1 * var(--shadow-offset)) var(--shadow-offset) 0 var(--button-shadow);
     transition:
       text-decoration-color var(--dur) var(--ease),
-      transform var(--dur) var(--ease),
-      box-shadow var(--dur) var(--ease);
+      transform var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease);
   }
 
   .button--black {
@@ -70,14 +70,20 @@ const { href, variant = 'black', newTab = false, class: className, ...attrs } = 
     transition: transform var(--dur) var(--ease);
   }
 
-  /* Standard: the underline fades in. Vivid: the button also lifts and the arrow slides.
-     Calm: the underline appears instantly (all durations are 0). */
+  /* Hover: the button sinks toward its shadow, which shrinks by the same amount, so the
+     two panels close up; pressed, they meet. The underline fades in and the arrow slides.
+     Calm: the underline appears instantly and nothing moves (press and shadow are 0). */
   .button:hover,
   .button:focus-visible {
     text-decoration-color: currentColor;
-    transform: translate(var(--button-lift), calc(-1 * var(--button-lift)));
-    box-shadow: calc(-1 * (var(--shadow-offset) + var(--button-lift))) calc(var(--shadow-offset) + var(--button-lift)) 0
+    transform: translate(calc(-1 * var(--button-press)), var(--button-press));
+    box-shadow: calc(-1 * (var(--shadow-offset) - var(--button-press))) calc(var(--shadow-offset) - var(--button-press)) 0
       var(--button-shadow);
+  }
+
+  .button:active {
+    transform: translate(calc(-1 * var(--shadow-offset)), var(--shadow-offset));
+    box-shadow: 0 0 0 var(--button-shadow);
   }
 
   .button:hover .button__arrow,

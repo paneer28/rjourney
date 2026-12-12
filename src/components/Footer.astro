@@ -38,7 +38,7 @@ import { site } from '../data/site';
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
         <li><a href={site.instagram.url}>Instagram: @{site.instagram.handle}</a></li>
         {site.mailingAddress && <li>{site.mailingAddress}</li>}
-        <li class="needs-js"><DisplayButton label="Display settings" class="strip__display" /></li>
+        <li class="needs-js"><DisplayButton label="Display settings" class="strip__display marker" /></li>
       </ul>
       <p class="strip__legal">© 2026 R Journey. {site.statusLine} EIN {site.ein}.</p>
     </div>

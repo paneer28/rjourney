@@ -113,12 +113,20 @@ const headingId = `${id}-heading`;
     border: 2px solid var(--ink);
     box-shadow: calc(-1 * var(--shadow-offset)) var(--shadow-offset) 0 var(--black);
     transition:
-      transform var(--dur) var(--ease),
-      box-shadow var(--dur) var(--ease);
+      transform var(--dur-pop) var(--spring),
+      box-shadow var(--dur-pop) var(--spring);
   }
 
   .ncard :global(.ncard__photo) {
     border-bottom: 2px solid var(--ink);
+  }
+
+  .ncard :global(.ncard__photo img) {
+    transition: transform var(--dur-slow) var(--ease);
+  }
+
+  .ncard:is(:hover, :has(.ncard__link:focus-visible)) :global(.ncard__photo img) {
+    transform: scale(var(--photo-zoom));
   }
 
   .ncard--yellow { background: var(--yellow); }

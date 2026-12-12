@@ -65,9 +65,9 @@ const steps = [
     <div slot="aside" class="note">
       <p class="note__label">Call or text</p>
       <a class="note__number" href={site.phone.tel}>{site.phone.display}</a>
-      <a class="note__sms" href={site.phone.sms}>Or send a text</a>
+      <a class="note__sms marker" href={site.phone.sms}>Or send a text</a>
       <p class="note__label note__label--second">Email</p>
-      <a class="note__email" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="note__email marker" href={`mailto:${site.email}`}>{site.email}</a>
       <Flower petals="yellow" center="pink" size="3.5rem" rotate={-12} style="top: -1.75rem; right: -1.25rem" />
     </div>
   </PageHero>

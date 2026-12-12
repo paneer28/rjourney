@@ -80,6 +80,55 @@ a {
   text-underline-offset: 0.2em;
 }
 
+/* ---------- The marker ----------
+   Plain links in running text, plus anything with the .marker class. At rest: a normal
+   underline. On hover or keyboard focus a highlighter stroke draws on from the left under
+   the words, covering them like a real highlighter, and the underline fades out; on
+   leaving, the stroke wipes away to the right. Each line of a wrapped link gets its own
+   stroke. The text turns ink, so it reads on the stroke even on black bands.
+   Calm: the stroke appears and goes at once. */
+:where(p, li, dd, figcaption) > a:not([class]),
+.marker {
+  background-image: var(--marker-on-surface, var(--marker-yellow));
+  background-repeat: no-repeat;
+  /* Measured from the words themselves (the content box), so a link laid out as a block
+     inside a card still gets a stroke the size of its text, not of the card. It runs a
+     little past the words at both ends. */
+  background-origin: content-box;
+  background-position: right -0.15em center;
+  background-size: 0% 1.15em;
+  width: fit-content;
+  padding-inline: 0.15em; /* room for the overhang to show, without moving the words */
+  margin-inline: -0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  transition:
+    background-size var(--marker-out) var(--marker-ease-out),
+    color calc(var(--marker-out) / 3) linear,
+    text-decoration-color var(--marker-out) var(--marker-ease-out);
+}
+
+:where(p, li, dd, figcaption) > a:not([class]):is(:hover, :focus-visible),
+.marker:is(:hover, :focus-visible) {
+  background-position: left -0.15em center;
+  background-size: calc(100% + 0.3em) 1.15em;
+  color: var(--ink);
+  text-decoration-color: transparent;
+  transition:
+    background-size var(--marker-in) var(--marker-ease-in),
+    /* The text turns ink as the stroke finishes, so on black bands no letter goes dark
+       before the stroke is under it. */
+    color calc(var(--marker-in) * 0.3) linear calc(var(--marker-in) * 0.55),
+    text-decoration-color calc(var(--marker-in) / 2) var(--marker-ease-in);
+}
+
+/* On yellow surfaces the stroke is white. A surface sets this; links inherit it. */
+:where(.band--yellow, .next-cards--yellow, .way--yellow, .ncard--yellow, .tile--yellow, .partner--yellow, .figure--yellow) {
+  --marker-on-surface: var(--marker-white);
+}
+
 small,
 .small {
   font-size: var(--fs-small);

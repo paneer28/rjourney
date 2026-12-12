@@ -3,7 +3,13 @@
 // blocks at the right: Donate (pink), Display (orange), Menu (black).
 // Menu opens the full-screen site menu (SiteMenu.astro). Without JavaScript it
 // is a plain link to /menu, a page listing every page.
-// Not sticky. With `overlay`, it sits on top of the page's hero photo.
+// With `overlay`, it sits on top of the page's hero photo.
+//
+// Once the page has scrolled past it, the bar steps aside: it slides away while you
+// scroll down and slides back the moment you scroll up, pinned to the top of the
+// screen, so Donate and Menu are always one flick away. At the very top it is back in
+// its usual place. Calm: no sliding; the bar simply stays pinned once you scroll past.
+// Without JavaScript the header scrolls away with the page, as before.
 import DonateButton from './DonateButton.astro';
 import DisplayButton from './DisplayButton.astro';
 import DisplayHint from './DisplayHint.astro';
@@ -182,4 +188,93 @@ const { overlay = false } = Astro.props;
       padding-inline: var(--space-3);
     }
   }
+  /* ---------- Pinned bar (set by the script below) ----------
+     data-bar="shown" or "hidden" pins the bar to the top of the screen; the header keeps
+     the bar's height as padding, so the page never jumps when the bar leaves its place. */
+  .site-header[data-bar] {
+    padding-top: var(--bar-h, 0px);
+  }
+
+  .site-header[data-bar] .site-header__bar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 20;
+    transform: translateY(calc(-100% - var(--shadow-offset)));
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .site-header[data-bar='shown'] .site-header__bar {
+    transform: none;
+    transition-duration: var(--dur-slow);
+  }
+
+  /* The moment the bar leaves its usual place it is already off screen; it must start
+     out hidden there, not slide up from the top of the screen. */
+  .site-header--instant .site-header__bar {
+    transition: none !important;
+  }
 </style>
+
+<script>
+  // Pins the header bar once the page has scrolled past it: hides it while scrolling
+  // down, shows it again on any scroll up. See the note at the top of this file.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const bar = header?.querySelector<HTMLElement>('.site-header__bar');
+
+  if (header && bar) {
+    const html = document.documentElement;
+    const NUDGE = 4; // px of scroll to ignore, so a trembling trackpad doesn't flicker it
+    let lastY = window.scrollY;
+    let state: '' | 'shown' | 'hidden' = '';
+    let queued = false;
+
+    const set = (next: typeof state) => {
+      if (next === state) return;
+      // Leaving or returning to its usual place: switch with no animation. Only moves
+      // between hidden and shown slide.
+      const instant = !next || !state;
+      if (instant) header.classList.add('site-header--instant');
+      if (next && !state) header.style.setProperty('--bar-h', `${bar.offsetHeight}px`);
+      state = next;
+      if (next) header.dataset.bar = next;
+      else delete header.dataset.bar;
+      if (instant) {
+        void bar.offsetHeight; // apply the new position before animation comes back
+        requestAnimationFrame(() => header.classList.remove('site-header--instant'));
+      }
+    };
+
+    const update = () => {
+      queued = false;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+      if (html.classList.contains('menu-open')) return; // the page is frozen behind the menu
+
+      if (y <= 0) return set('');
+      if (!state && y < bar.offsetHeight) return; // still partly in its usual place
+      if (html.dataset.mode === 'calm') return set('shown');
+      if (delta < -NUDGE) return set('shown');
+      if (delta > NUDGE || !state) {
+        // Never hide it out from under keyboard focus.
+        if (!bar.contains(document.activeElement)) set('hidden');
+      }
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+
+    // Tabbing into the bar brings it back.
+    bar.addEventListener('focusin', () => {
+      if (state === 'hidden') set('shown');
+    });
+  }
+</script>
